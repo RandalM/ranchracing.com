@@ -76,9 +76,8 @@ nav a:hover, nav a[aria-current="page"] { color: var(--text); }
 .dd-menu a[aria-current="page"] { color: var(--accent); }
 .btn {
   display: inline-block; background: var(--accent); color: #111; font-weight: 600;
-  padding: 12px 22px; text-decoration: none; border: 0; cursor: pointer;
+  padding: 12px 22px; text-decoration: none; border: 0; cursor: pointer; border-radius: 0;
   font: 600 1rem Inter, sans-serif; transition: background .15s;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer-xs)), calc(100% - var(--chamfer-xs)) 100%, 0 100%);
 }
 .btn:hover { background: var(--accent-2); }
 .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
