@@ -8,7 +8,10 @@
   --accent: #ef3b2d;
   --accent-2: #ff6b5e;
   --ok: #3ddc84;
-  --radius: 10px;
+  --radius: 2px;
+  --chamfer: 18px;
+  --chamfer-sm: 10px;
+  --chamfer-xs: 5px;
   --wrap: 1120px;
 }
 * { box-sizing: border-box; }
@@ -61,19 +64,21 @@ nav a:hover, nav a[aria-current="page"] { color: var(--text); }
 .dd-menu {
   position: absolute; top: calc(100% + 14px); right: 0; min-width: 200px;
   display: none; flex-direction: column; gap: 0; padding: 6px;
-  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); border: 1px solid var(--line);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer-sm)), calc(100% - var(--chamfer-sm)) 100%, 0 100%);
   box-shadow: 0 12px 32px rgba(0,0,0,.45);
 }
 .dd-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* hover bridge */
 .dd-menu.open { display: flex; }
 @media (hover: hover) and (pointer: fine) { .dropdown:hover .dd-menu { display: flex; } }
-.dd-menu a { display: block; padding: 10px 12px; border-radius: 6px; }
+.dd-menu a { display: block; padding: 10px 12px; }
 .dd-menu a:hover, .dd-menu a:focus-visible { background: var(--bg-2); color: var(--text); outline: none; }
 .dd-menu a[aria-current="page"] { color: var(--accent); }
 .btn {
   display: inline-block; background: var(--accent); color: #111; font-weight: 600;
-  padding: 12px 22px; border-radius: 8px; text-decoration: none; border: 0; cursor: pointer;
+  padding: 12px 22px; text-decoration: none; border: 0; cursor: pointer;
   font: 600 1rem Inter, sans-serif; transition: background .15s;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer-xs)), calc(100% - var(--chamfer-xs)) 100%, 0 100%);
 }
 .btn:hover { background: var(--accent-2); }
 .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
@@ -117,7 +122,8 @@ section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border
 
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .card {
-  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); border: 1px solid var(--line);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%);
   padding: 28px 24px; position: relative; transition: border-color .15s, transform .15s;
 }
 .card:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -131,8 +137,8 @@ section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border
 .checklist li { padding: 14px 0 14px 34px; border-bottom: 1px solid var(--line); position: relative; }
 .checklist li:last-child { border-bottom: 0; }
 .checklist li::before {
-  content: ""; position: absolute; left: 4px; top: 21px; width: 12px; height: 12px;
-  border: 2px solid var(--accent); border-radius: 50%;
+  content: ""; position: absolute; left: 7px; top: 24px; width: 10px; height: 10px;
+  border: 2px solid var(--accent); transform: rotate(45deg);
 }
 .checklist strong { display: block; }
 .checklist span { color: var(--muted); font-size: .95rem; }
@@ -150,7 +156,7 @@ form { display: grid; gap: 16px; }
 label { display: grid; gap: 6px; font-size: .9rem; color: var(--muted); }
 input, select, textarea {
   width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line);
-  border-radius: 8px; padding: 12px 14px; font: inherit;
+  border-radius: var(--radius); padding: 12px 14px; font: inherit;
 }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(239,59,45,.2); }
 textarea { min-height: 150px; resize: vertical; }
@@ -185,7 +191,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .project .body { padding: 22px 22px 24px; }
 .project .vehicle { font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--accent); margin-bottom: 6px; display: block; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.chips span { font-size: .75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.chips span {
+  font-size: .75rem; color: var(--muted); border: 1px solid var(--line); padding: 2px 10px 2px 8px;
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%, 0 6px);
+}
 
 .quote { margin: 0; }
 .quote blockquote { margin: 0 0 18px; font-size: 1.05rem; color: var(--text); }
