@@ -78,6 +78,7 @@ nav a:hover, nav a[aria-current="page"] { color: var(--text); }
   display: inline-block; background: var(--accent); color: #111; font-weight: 600;
   padding: 12px 22px; text-decoration: none; border: 0; cursor: pointer; border-radius: 0;
   font: 600 1rem Inter, sans-serif; transition: background .15s;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
 }
 .btn:hover { background: var(--accent-2); }
 .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
