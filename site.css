@@ -53,7 +53,7 @@ nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size:
 nav a:hover, nav a[aria-current="page"] { color: var(--text); }
 
 /* About drop-down */
-.dropdown { position: relative; }
+.dropdown { position: relative; --dd-gap: 14px; --dd-w: 200px; }
 .dd-toggle {
   display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer;
   color: var(--muted); font: 500 .95rem Inter, sans-serif;
@@ -62,15 +62,22 @@ nav a:hover, nav a[aria-current="page"] { color: var(--text); }
 .dd-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
 .dd-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .dd-menu {
-  position: absolute; top: calc(100% + 14px); right: 0; min-width: 200px;
+  position: absolute; top: calc(100% + var(--dd-gap)); right: 0; min-width: var(--dd-w);
   display: none; flex-direction: column; gap: 0; padding: 6px;
   background: var(--panel); border: 1px solid var(--line);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer-sm)), calc(100% - var(--chamfer-sm)) 100%, 0 100%);
   box-shadow: 0 12px 32px rgba(0,0,0,.45);
 }
-.dd-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* hover bridge */
 .dd-menu.open { display: flex; }
-@media (hover: hover) and (pointer: fine) { .dropdown:hover .dd-menu { display: flex; } }
+@media (hover: hover) and (pointer: fine) {
+  .dropdown:hover .dd-menu { display: flex; }
+  /* Invisible hit-area over the gap so moving the pointer from the toggle to
+     the menu doesn't drop :hover partway (clip-path on .dd-menu clips any
+     pseudo-element placed inside it, so this lives on .dropdown instead). */
+  .dropdown::after {
+    content: ""; position: absolute; top: 100%; right: 0; width: var(--dd-w); height: var(--dd-gap);
+  }
+}
 .dd-menu a { display: block; padding: 10px 12px; }
 .dd-menu a:hover, .dd-menu a:focus-visible { background: var(--bg-2); color: var(--text); outline: none; }
 .dd-menu a[aria-current="page"] { color: var(--accent); }

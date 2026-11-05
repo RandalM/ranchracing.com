@@ -51,7 +51,7 @@
   font: 600 .85rem Inter, sans-serif; padding: 8px 14px; border: 1px solid var(--line); color: var(--text);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer-xs)), calc(100% - var(--chamfer-xs)) 100%, 0 100%);
 }
-.export-dropdown .dd-menu { right: 0; top: calc(100% + 8px); }
+.export-dropdown { --dd-gap: 8px; }
 
 .builder-body { display: grid; grid-template-columns: 1fr 340px; height: min(68vh, 460px); }
 @media (max-width: 860px) { .builder-body { grid-template-columns: 1fr; height: min(70vh, 640px); } }
