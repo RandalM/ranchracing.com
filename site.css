@@ -175,6 +175,8 @@ textarea { min-height: 150px; resize: vertical; }
 
 footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: .9rem; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-brand img { width: 28px; height: 28px; }
 
 /* Inner pages */
 .page-hero {
