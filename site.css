@@ -43,9 +43,9 @@ header {
   background: rgba(14,17,20,.88); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-.brand img { width: 60px; height: 60px; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
+.brand img { width: 168px; height: 168px; }
 .brand span { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .04em; }
 .brand b { color: var(--accent); font-weight: 700; }
 nav ul { list-style: none; display: flex; align-items: center; gap: 26px; margin: 0; padding: 0; }
