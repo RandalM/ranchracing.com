@@ -12,7 +12,7 @@
   --chamfer: 18px;
   --chamfer-sm: 10px;
   --chamfer-xs: 5px;
-  --wrap: 1120px;
+  --wrap: clamp(1120px, 85vw, 1600px);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -36,6 +36,8 @@ p { margin: 0 0 1em; }
   font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--accent);
   text-transform: uppercase; letter-spacing: .14em; margin-bottom: .8rem; display: inline-block;
 }
+a.eyebrow { text-decoration: none; }
+a.eyebrow:hover { color: var(--accent-2); }
 
 /* Header */
 header {
@@ -43,7 +45,7 @@ header {
   background: rgba(14,17,20,.88); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.nav { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; gap: 16px; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
 .brand img { width: 168px; height: 168px; }
 .brand span { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .04em; }
@@ -95,9 +97,11 @@ nav a:hover, nav a[aria-current="page"] { color: var(--text); }
   nav > ul > li:not(.dropdown) { display: none; }
   .nav { gap: 12px; }
   .nav .btn { padding: 7px 12px; font-size: .85rem; }
+  .brand { gap: 8px; }
+  .brand img { width: 40px; height: 40px; }
   .brand span { font-size: 1.3rem; }
 }
-@media (max-width: 380px) { .brand span { display: none; } }
+@media (max-width: 480px) { .brand span { display: none; } }
 
 /* Hero */
 .hero {
@@ -137,6 +141,10 @@ section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border
 .card .icon { width: 44px; height: 44px; margin-bottom: 18px; color: var(--accent); }
 .card p { color: var(--muted); margin: 0; }
 .card .tag { position: absolute; top: 16px; right: 18px; font-size: .72rem; color: var(--muted); }
+a.card { display: block; color: var(--text); text-decoration: none; }
+.card .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: .78rem; color: var(--accent); text-transform: uppercase; letter-spacing: .03em; }
+.card .more .arrow { display: inline-block; transition: transform .15s; }
+.card:hover .more .arrow { transform: translateX(4px); }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 32px; } }
