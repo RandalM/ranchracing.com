@@ -2,13 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PH9V430S9C"></script>
+  <!-- Google tag (gtag.js), gated by analytics consent (see cookie-consent.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': (localStorage.getItem('rr_consent') === 'granted') ? 'granted' : 'denied'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PH9V430S9C"></script>
+  <script>
     gtag('js', new Date());
-
     gtag('config', 'G-PH9V430S9C');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -191,10 +198,15 @@
     </div>
     <a href="mailto:info@ranchracing.com" class="mono">info@ranchracing.com</a>
     <span class="mono">ranchracing.com</span>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy policy</a>
+      <button type="button" class="link-btn js-cookie-prefs">Cookie preferences</button>
+    </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="cookie-consent.js"></script>
 <script src="site.js"></script>
 <script src="builder.js" type="module"></script>
 </body>

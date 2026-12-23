@@ -2,13 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PH9V430S9C"></script>
+  <!-- Google tag (gtag.js), gated by analytics consent (see cookie-consent.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': (localStorage.getItem('rr_consent') === 'granted') ? 'granted' : 'denied'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PH9V430S9C"></script>
+  <script>
     gtag('js', new Date());
-
     gtag('config', 'G-PH9V430S9C');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,5 +34,6 @@
     <p>Open circuit. That page doesn't exist.</p>
     <p><a href="/">Back to Ranch Racing</a></p>
   </div>
+<script src="/cookie-consent.js" data-privacy-href="/privacy.html"></script>
 </body>
 </html>
